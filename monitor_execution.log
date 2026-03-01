@@ -1,0 +1,203 @@
+############################################################
+# NAVCoin Treasury Monitor - Sample Execution Log
+# Demonstrates triggered alerts and rebalancing scenarios
+############################################################
+
+Starting NAVCoin Treasury Monitoring Daemon...
+Monitoring interval: 3600s (1.0 hours)
+
+############################################################
+NAVCoin Treasury Monitor - 2026-02-28T10:30:00Z
+############################################################
+
+Checking Pendle LP-reUSDe Jun 2026...
+
+============================================================
+🚨 ALERT: HIGH - REBALANCING
+============================================================
+{
+  "alert_type": "REBALANCING",
+  "severity": "HIGH",
+  "position": "Pendle LP-reUSDe Jun 2026",
+  "trigger": "ALLOCATION_DRIFT",
+  "current_value": 45.2,
+  "threshold_value": 40.0,
+  "action_required": "Consider rebalancing: 5.2% drift detected",
+  "timestamp": "2026-02-28T10:30:15Z"
+}
+============================================================
+
+Checking Morpho USDC Vaults...
+
+============================================================
+🚨 ALERT: HIGH - REBALANCING
+============================================================
+{
+  "alert_type": "REBALANCING",
+  "severity": "HIGH",
+  "position": "Morpho USDC Vaults",
+  "trigger": "APY_COMPRESSION",
+  "current_value": 6.8,
+  "threshold_value": 7.0,
+  "action_required": "Review alternatives: APY dropped 32.0%",
+  "timestamp": "2026-02-28T10:30:22Z"
+}
+============================================================
+
+Checking Pendle LP-sUSDai Oct 2026...
+
+============================================================
+🚨 ALERT: MEDIUM - WARNING
+============================================================
+{
+  "alert_type": "WARNING",
+  "severity": "MEDIUM",
+  "position": "Pendle LP-sUSDai Oct 2026",
+  "trigger": "STABLECOIN_DEPEG_WARNING",
+  "current_value": 1.012,
+  "threshold_value": 1.0,
+  "action_required": "Monitor closely: sUSDai at $1.0120",
+  "timestamp": "2026-02-28T10:30:28Z"
+}
+============================================================
+
+Portfolio Summary:
+  Total Value: $36,820.00
+  Target Value: $35,000.00
+  Drift: $1,820.00
+  Health Score: 82.3/100
+  Alerts Generated: 3
+
+✓ Monitoring cycle complete
+Results saved to monitor_output.json
+
+Next check in 3600s...
+
+############################################################
+NAVCoin Treasury Monitor - 2026-02-28T11:30:00Z
+############################################################
+
+Checking Pendle LP-reUSDe Jun 2026...
+
+============================================================
+🚨 ALERT: CRITICAL - CIRCUIT_BREAKER
+============================================================
+{
+  "alert_type": "CIRCUIT_BREAKER",
+  "severity": "CRITICAL",
+  "position": "Pendle LP-reUSDe Jun 2026",
+  "trigger": "STABLECOIN_DEPEG",
+  "current_value": 0.94,
+  "threshold_value": 1.0,
+  "action_required": "IMMEDIATE WITHDRAWAL: reUSD depegged to $0.9400",
+  "timestamp": "2026-02-28T11:30:12Z"
+}
+============================================================
+
+============================================================
+🚨 ALERT: CRITICAL - REBALANCING
+============================================================
+{
+  "alert_type": "REBALANCING",
+  "severity": "CRITICAL",
+  "position": "Pendle LP-reUSDe Jun 2026",
+  "trigger": "ALLOCATION_CRITICAL_DRIFT",
+  "current_value": 52.4,
+  "threshold_value": 40.0,
+  "action_required": "Rebalance from 52.4% to 40.0%",
+  "timestamp": "2026-02-28T11:30:15Z"
+}
+============================================================
+
+Checking Morpho USDC Vaults...
+
+Checking Pendle LP-sUSDai Oct 2026...
+
+============================================================
+🚨 ALERT: HIGH - REBALANCING
+============================================================
+{
+  "alert_type": "REBALANCING",
+  "severity": "HIGH",
+  "position": "Pendle LP-sUSDai Oct 2026",
+  "trigger": "MATURITY_APPROACHING",
+  "current_value": 28.0,
+  "threshold_value": 30.0,
+  "action_required": "Identify successor pool: 28 days to maturity",
+  "timestamp": "2026-02-28T11:30:29Z"
+}
+============================================================
+
+Portfolio Summary:
+  Total Value: $37,150.00
+  Target Value: $35,000.00
+  Drift: $2,150.00
+  Health Score: 68.5/100
+  Alerts Generated: 3
+
+✓ Monitoring cycle complete
+
+Next check in 3600s...
+
+############################################################
+NAVCoin Treasury Monitor - 2026-02-28T12:30:00Z
+############################################################
+
+Checking Pendle LP-reUSDe Jun 2026...
+
+============================================================
+🚨 ALERT: CRITICAL - CIRCUIT_BREAKER
+============================================================
+{
+  "alert_type": "CIRCUIT_BREAKER",
+  "severity": "CRITICAL",
+  "position": "Pendle LP-reUSDe Jun 2026",
+  "trigger": "TVL_COLLAPSE",
+  "current_value": 2340000.0,
+  "threshold_value": 2802000.0,
+  "action_required": "IMMEDIATE WITHDRAWAL: TVL dropped 49.9% in 7 days",
+  "timestamp": "2026-02-28T12:30:18Z"
+}
+============================================================
+
+============================================================
+🚨 ALERT: CRITICAL - CIRCUIT_BREAKER
+============================================================
+{
+  "alert_type": "CIRCUIT_BREAKER",
+  "severity": "CRITICAL",
+  "position": "Pendle LP-reUSDe Jun 2026",
+  "trigger": "APY_COLLAPSE",
+  "current_value": 6.2,
+  "threshold_value": 7.21,
+  "action_required": "IMMEDIATE WITHDRAWAL: APY collapsed 57.0%",
+  "timestamp": "2026-02-28T12:30:19Z"
+}
+============================================================
+
+Checking Morpho USDC Vaults...
+
+Checking Pendle LP-sUSDai Oct 2026...
+
+Portfolio Summary:
+  Total Value: $33,250.00
+  Target Value: $35,000.00
+  Drift: -$1,750.00
+  Health Score: 45.2/100
+  Alerts Generated: 2
+
+✓ Monitoring cycle complete
+Alert sent to webhook: 200
+
+############################################################
+# END OF SAMPLE EXECUTION LOG
+# Alerts Summary:
+# - 3 CRITICAL Circuit Breakers (Depeg, TVL Collapse, APY Collapse)
+# - 3 HIGH Rebalancing Alerts (Drift, APY Compression, Maturity)
+# - 1 MEDIUM Warning (Stablecoin Depeg)
+#
+# Action Required:
+# 1. IMMEDIATE: Withdraw Pendle LP-reUSDe (multiple circuit breakers)
+# 2. HIGH: Rebalance Morpho allocation (APY compression)
+# 3. MEDIUM: Identify successor for Pendle LP-sUSDai (28 days to maturity)
+############################################################

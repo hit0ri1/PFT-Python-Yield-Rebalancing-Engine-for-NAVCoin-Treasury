@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-02-28T12:30:00Z",
+  "positions": [
+    {
+      "name": "Pendle LP-reUSDe Jun 2026",
+      "protocol": "Pendle",
+      "current_value_usd": 18340.0,
+      "current_apy": 6.2,
+      "tvl_usd": 2340000.0,
+      "allocation_pct": 52.4,
+      "health_score": 32.5,
+      "last_updated": "2026-02-28T12:30:18Z"
+    },
+    {
+      "name": "Morpho USDC Vaults",
+      "protocol": "Morpho",
+      "current_value_usd": 10500.0,
+      "current_apy": 6.8,
+      "tvl_usd": 2100000000.0,
+      "allocation_pct": 30.0,
+      "health_score": 62.0,
+      "last_updated": "2026-02-28T12:30:22Z"
+    },
+    {
+      "name": "Pendle LP-sUSDai Oct 2026",
+      "protocol": "Pendle",
+      "current_value_usd": 10410.0,
+      "current_apy": 8.7,
+      "tvl_usd": 11870000.0,
+      "allocation_pct": 29.7,
+      "health_score": 88.1,
+      "last_updated": "2026-02-28T12:30:29Z"
+    }
+  ],
+  "alerts": [
+    {
+      "alert_type": "CIRCUIT_BREAKER",
+      "severity": "CRITICAL",
+      "position": "Pendle LP-reUSDe Jun 2026",
+      "trigger": "TVL_COLLAPSE",
+      "current_value": 2340000.0,
+      "threshold_value": 2802000.0,
+      "action_required": "IMMEDIATE WITHDRAWAL: TVL dropped 49.9% in 7 days",
+      "timestamp": "2026-02-28T12:30:18Z"
+    },
+    {
+      "alert_type": "CIRCUIT_BREAKER",
+      "severity": "CRITICAL",
+      "position": "Pendle LP-reUSDe Jun 2026",
+      "trigger": "APY_COLLAPSE",
+      "current_value": 6.2,
+      "threshold_value": 7.21,
+      "action_required": "IMMEDIATE WITHDRAWAL: APY collapsed 57.0%",
+      "timestamp": "2026-02-28T12:30:19Z"
+    }
+  ],
+  "portfolio_health": 60.87,
+  "total_value_usd": 39250.0,
+  "target_value_usd": 35000.0,
+  "value_drift_usd": 4250.0,
+  "monitoring_metadata": {
+    "check_interval_seconds": 3600,
+    "positions_monitored": 3,
+    "alerts_generated": 2,
+    "circuit_breakers_active": 2,
+    "rebalancing_required": true,
+    "emergency_action_required": true
+  },
+  "recommended_actions": [
+    {
+      "priority": "CRITICAL",
+      "action": "Immediate withdrawal from Pendle LP-reUSDe Jun 2026",
+      "rationale": "Multiple circuit breakers triggered: TVL collapse (49.9%), APY collapse (57.0%)",
+      "execution_steps": [
+        "1. Exit Pendle LP-reUSDe position immediately",
+        "2. Swap reUSD to USDC via 1inch/Paraswap",
+        "3. Deploy to Morpho USDC Vaults temporarily",
+        "4. Identify alternative 14%+ APY protocol within 48 hours"
+      ],
+      "estimated_capital": 18340.0,
+      "estimated_loss": 4160.0
+    },
+    {
+      "priority": "HIGH",
+      "action": "Review Morpho USDC allocation",
+      "rationale": "APY compressed from 10.0% to 6.8% (32% drop)",
+      "execution_steps": [
+        "1. Monitor Morpho APY for 48 hours",
+        "2. If APY stays <7%, research alternatives",
+        "3. Consider migrating 50% to higher-yield stable protocol"
+      ],
+      "estimated_capital": 10500.0,
+      "estimated_loss": 0.0
+    },
+    {
+      "priority": "MEDIUM",
+      "action": "Plan Pendle LP-sUSDai maturity rollover",
+      "rationale": "28 days to maturity (October 15, 2026)",
+      "execution_steps": [
+        "1. Identify successor Pendle pool with similar risk/return",
+        "2. Execute migration 7 days before maturity",
+        "3. Target 8-10% APY range with RWA backing"
+      ],
+      "estimated_capital": 10410.0,
+      "estimated_loss": 0.0
+    }
+  ]
+}
